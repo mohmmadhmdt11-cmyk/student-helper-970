@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مساعد الطالب الجامعي</title>
+
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#f2f5f9;color:#222;scroll-behavior:smooth}
+.dark-mode{background:#111827;color:white}
+nav{background:#111827;padding:15px;position:sticky;top:0;z-index:1000;text-align:center}
+nav a{color:white;margin:0 10px;text-decoration:none;font-weight:bold}
+header{background:#1e3a8a;color:white;text-align:center;padding:40px}
+header img{width:120px;background:white;padding:10px;border-radius:15px}
+.btn{display:inline-block;padding:12px 25px;background:#25D366;color:white;text-decoration:none;border-radius:10px;margin-top:15px}
+.toggle{background:#f59e0b;padding:12px;border:none;border-radius:10px;cursor:pointer;color:white;margin-top:10px}
+section{padding:30px;max-width:1000px;margin:auto}
+h2{text-align:center;color:#1e3a8a}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card,form,.contact-box{background:white;padding:20px;border-radius:15px;box-shadow:0 2px 10px rgba(0,0,0,.2);text-align:center}
+.dark-mode .card,.dark-mode form,.dark-mode .contact-box{background:#1f2937;color:white}
+.card:hover{transform:translateY(-5px);transition:.3s}
+input,select,textarea{width:100%;padding:12px;margin-top:10px;border-radius:10px;border:1px solid #ccc;box-sizing:border-box}
+button{width:100%;padding:15px;background:#1e3a8a;color:white;border:none;border-radius:10px;cursor:pointer;margin-top:15px;font-size:16px}
+.notice{background:#fff7ed;padding:12px;border-radius:10px;margin-top:10px;font-weight:bold;color:#9a3412}
+.success-box{background:#dcfce7;color:#166534;padding:15px;border-radius:12px;margin-top:20px}
+.error-box{background:#fee2e2;color:#991b1b;padding:15px;border-radius:12px;margin-top:20px}
+footer{background:#111827;color:white;text-align:center;padding:20px}
+#topBtn{display:none;position:fixed;bottom:20px;left:20px;width:55px;height:55px;border-radius:50%;font-size:22px}
+</style>
+</head>
+
+<body>
+
+<nav>
+<a href="#services">الخدمات</a>
+<a href="#order">اطلب خدمة</a>
+<a href="#track">تتبع الطلب</a>
+<a href="#reviews">التقييم</a>
+<a href="#contact">تواصل معنا</a>
+</nav>
+
+<header>
+<img src="logo.png" alt="شعار الجامعة">
+<h1>مساعد الطالب الجامعي</h1>
+<p>خدمات خاصة بطلبة كلية المهن التطبيقية</p>
+<a class="btn" href="https://wa.me/970594016993" target="_blank">واتساب</a>
+<br><br>
+<button class="toggle" onclick="toggleDarkMode()">🌙 الوضع الليلي</button>
+</header>
+
+<section id="services">
+<h2>الخدمات</h2>
+<div class="services">
+<div class="card">📄 إعداد تقارير جامعية</div>
+<div class="card">📐 مشاريع AutoCAD</div>
+<div class="card">🏗️ مشاريع تخرج هندسة مدنية</div>
+<div class="card">📊 حساب كميات للمشاريع</div>
+<div class="card">🎓 شرح مواد هندسية</div>
+<div class="card">📘 تلخيص محاضرات</div>
+<div class="card">📑 تنسيق Word و PDF</div>
+<div class="card">🖥️ عروض PowerPoint</div>
+</div>
+</section>
+
+<section id="order">
+<h2>اطلب خدمتك</h2>
+
+<div class="notice">
+بعد الإرسال سيظهر رقم طلبك. احتفظ به لتتبع الحالة.
+</div>
+
+<form id="orderForm" onsubmit="sendOrder(event)">
+
+<input type="text" name="اسم الطالب" placeholder="اسم الطالب" required>
+
+<input type="email" name="البريد الإلكتروني" placeholder="البريد الإلكتروني" required>
+
+<select required name="التخصص">
+<option value="">اختر تخصصك</option>
+<option>الهندسة المدنية والمعمارية</option>
+<option>الأمن السيبراني</option>
+<option>تكنولوجيا المعلومات</option>
+<option>برمجة وتطوير تطبيقات الويب</option>
+<option>هندسة الحاسوب</option>
+<option>التصميم الجرافيكي</option>
+<option>الوسائط المتعددة</option>
+<option>إدارة وأتمتة المكاتب</option>
+<option>المحاسبة التقنية</option>
+<option>الشبكات والاتصالات</option>
+<option>الذكاء الاصطناعي</option>
+<option>أنظمة ذكية</option>
+<option>صيانة الأجهزة الطبية</option>
+<option>الطاقة المتجددة</option>
+<option>التكييف والتبريد</option>
+</select>
+
+<select required name="السنة الدراسية">
+<option value="">اختر السنة الدراسية</option>
+<option>الأولى</option>
+<option>الثانية</option>
+<option>الثالثة</option>
+<option>الرابعة</option>
+<option>خريج</option>
+</select>
+
+<select required name="نوع الخدمة">
+<option value="">اختر نوع الخدمة</option>
+<option>تقرير جامعي</option>
+<option>مشروع AutoCAD</option>
+<option>مشروع تخرج هندسة مدنية</option>
+<option>حساب كميات للمشاريع</option>
+<option>شرح مواد هندسية</option>
+<option>تلخيص محاضرات</option>
+<option>تنسيق Word و PDF</option>
+<option>عرض PowerPoint</option>
+<option>مساعدة واجبات مع شرح</option>
+<option>أخرى</option>
+</select>
+
+<select required name="درجة الاستعجال">
+<option value="">درجة الاستعجال</option>
+<option>عادي - خلال 2 إلى 3 أيام</option>
+<option>مستعجل - خلال 24 ساعة</option>
+<option>مستعجل جدًا - بأقرب وقت</option>
+</select>
+
+<input type="date" name="تاريخ التسليم">
+
+<input type="url" name="رابط الملف" placeholder="رابط Google Drive أو رابط الملف">
+
+<textarea name="تفاصيل الطلب" rows="5" placeholder="تفاصيل الطلب" required></textarea>
+
+<button type="submit">إرسال الطلب</button>
+
+<div id="orderResult"></div>
+
+</form>
+</section>
+
+<section id="track">
+<h2>تتبع الطلب</h2>
+
+<form onsubmit="checkOrderStatus(event)">
+<input id="trackId" placeholder="اكتب رقم الطلب مثل ORD-12345" required>
+
+<button type="submit">عرض حالة الطلب على الموقع</button>
+
+<button type="button" onclick="trackOrderWhatsApp()">تتبع عبر واتساب</button>
+
+<div id="trackResult"></div>
+</form>
+</section>
+
+<section id="reviews">
+<h2>إضافة تقييم</h2>
+
+<div class="notice">
+التقييم سيصل لصاحب الموقع فقط ولن يظهر للطلاب.
+</div>
+
+<form id="reviewForm" onsubmit="sendReview(event)">
+
+<input type="text" name="اسم الطالب" placeholder="الاسم اختياري">
+
+<input type="email" name="إيميل الطالب" placeholder="الإيميل اختياري">
+
+<select name="التقييم" required>
+<option value="">اختر التقييم</option>
+<option>⭐</option>
+<option>⭐⭐</option>
+<option>⭐⭐⭐</option>
+<option>⭐⭐⭐⭐</option>
+<option>⭐⭐⭐⭐⭐</option>
+</select>
+
+<textarea name="نص التقييم" rows="5" placeholder="اكتب تقييمك" required></textarea>
+
+<button type="submit">إرسال التقييم</button>
+
+<div id="reviewResult"></div>
+
+</form>
+</section>
+
+<section id="contact">
+<h2>تواصل معنا</h2>
+
+<div class="contact-box">
+<p>للاستفسار أو متابعة الطلبات:</p>
+<h3>0594016993</h3>
+<a class="btn" href="https://wa.me/970594016993" target="_blank">تواصل عبر واتساب</a>
+</div>
+</section>
+
+<button id="topBtn" onclick="topFunction()">↑</button>
+
+<footer>
+© 2026 جميع الحقوق محفوظة لدى Mohmmad Hmedat
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyCWtUSuvhTA4FJ820bMI6My9vK2t1I3JAc",
+  authDomain: "student-helper-8017c.firebaseapp.com",
+  projectId: "student-helper-8017c",
+  storageBucket: "student-helper-8017c.firebasestorage.app",
+  messagingSenderId: "199569843277",
+  appId: "1:199569843277:web:f3ec645885f787a9cf6804",
+  measurementId: "G-MPLMSL47XC"
+};
+
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+
+let visitId = localStorage.getItem("visitId");
+
+if(!visitId){
+  visitId = Date.now().toString();
+  localStorage.setItem("visitId", visitId);
+
+  db.collection("visits").add({
+    visitId: visitId,
+    time: new Date()
+  });
+}
+
+async function sendOrder(event){
+  event.preventDefault();
+
+  let form = document.getElementById("orderForm");
+
+  let orderId = "ORD-" + Math.floor(10000 + Math.random() * 90000);
+
+  document.getElementById("orderResult").innerHTML =
+  "<div class='notice'>جاري إرسال الطلب...</div>";
+
+  try{
+    await db.collection("orders").add({
+      orderId: orderId,
+      name: form["اسم الطالب"].value,
+      email: form["البريد الإلكتروني"].value,
+      major: form["التخصص"].value,
+      year: form["السنة الدراسية"].value,
+      service: form["نوع الخدمة"].value,
+      urgent: form["درجة الاستعجال"].value,
+      deadline: form["تاريخ التسليم"].value,
+      fileLink: form["رابط الملف"].value,
+      details: form["تفاصيل الطلب"].value,
+      status: "قيد المراجعة",
+      createdAt: new Date()
+    });
+
+    document.getElementById("orderResult").innerHTML =
+    "<div class='success-box'>" +
+    "✅ تم إرسال الطلب بنجاح<br><br>" +
+    "رقم طلبك هو:<br>" +
+    "<h2 style='color:red'>" + orderId + "</h2>" +
+    "احتفظ به لتتبع حالة الطلب" +
+    "</div>";
+
+    form.reset();
+
+  }catch(error){
+    document.getElementById("orderResult").innerHTML =
+    "<div class='error-box'>حدث خطأ أثناء إرسال الطلب. تأكد من الإنترنت أو إعدادات Firebase.</div>";
+  }
+}
+
+async function checkOrderStatus(event){
+  event.preventDefault();
+
+  let id = document.getElementById("trackId").value.trim();
+
+  document.getElementById("trackResult").innerHTML =
+  "<div class='notice'>جاري البحث عن الطلب...</div>";
+
+  try{
+    let snapshot = await db.collection("orders")
+    .where("orderId", "==", id)
+    .get();
+
+    if(snapshot.empty){
+      document.getElementById("trackResult").innerHTML =
+      "<div class='error-box'>لم يتم العثور على طلب بهذا الرقم.</div>";
+      return;
+    }
+
+    snapshot.forEach(doc=>{
+      let order = doc.data();
+
+      document.getElementById("trackResult").innerHTML =
+      "<div class='success-box'>" +
+      "✅ تم العثور على الطلب<br><br>" +
+      "<b>رقم الطلب:</b> " + order.orderId + "<br>" +
+      "<b>الخدمة:</b> " + order.service + "<br>" +
+      "<b>الحالة الحالية:</b><br>" +
+      "<h2 style='color:#1e3a8a'>" + order.status + "</h2>" +
+      "</div>";
+    });
+
+  }catch(error){
+    document.getElementById("trackResult").innerHTML =
+    "<div class='error-box'>حدث خطأ أثناء البحث.</div>";
+  }
+}
+
+function trackOrderWhatsApp(){
+  let id = document.getElementById("trackId").value.trim();
+
+  if(id === ""){
+    alert("اكتب رقم الطلب أولاً");
+    return;
+  }
+
+  window.open(
+    "https://wa.me/970594016993?text=" +
+    encodeURIComponent("مرحبا، بدي أتتبع حالة الطلب رقم: " + id),
+    "_blank"
+  );
+}
+
+async function sendReview(event){
+  event.preventDefault();
+
+  let form = document.getElementById("reviewForm");
+
+  document.getElementById("reviewResult").innerHTML =
+  "<div class='notice'>جاري إرسال التقييم...</div>";
+
+  try{
+    await db.collection("reviews").add({
+      name: form["اسم الطالب"].value,
+      email: form["إيميل الطالب"].value,
+      rating: form["التقييم"].value,
+      review: form["نص التقييم"].value,
+      createdAt: new Date()
+    });
+
+    document.getElementById("reviewResult").innerHTML =
+    "<div class='success-box'>✅ تم إرسال التقييم بنجاح</div>";
+
+    form.reset();
+
+  }catch(error){
+    document.getElementById("reviewResult").innerHTML =
+    "<div class='error-box'>حدث خطأ أثناء إرسال التقييم.</div>";
+  }
+}
+
+function toggleDarkMode(){
+  document.body.classList.toggle("dark-mode");
+}
+
+window.onscroll=function(){
+  if(document.body.scrollTop>300 || document.documentElement.scrollTop>300){
+    document.getElementById("topBtn").style.display="block";
+  }else{
+    document.getElementById("topBtn").style.display="none";
+  }
+}
+
+function topFunction(){
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
+  });
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة الإدارة</title>
+<style>
+body{font-family:Arial;background:#f2f5f9;margin:0;color:#222}
+header{background:#111827;color:white;padding:20px;text-align:center}
+section{max-width:1100px;margin:auto;padding:25px}
+input,button,select{width:100%;padding:12px;margin-top:10px;border-radius:8px;border:1px solid #ccc;box-sizing:border-box}
+button{background:#1e3a8a;color:white;cursor:pointer;border:none}
+.card{background:white;margin-top:15px;padding:15px;border-radius:12px;box-shadow:0 2px 8px #0002}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px}
+.stat{text-align:center;font-weight:bold}
+.hidden{display:none}
+.order{border-right:5px solid #1e3a8a}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>لوحة إدارة مساعد الطالب</h1>
+</header>
+
+<section id="loginBox">
+<h2>تسجيل دخول الأدمن</h2>
+<input type="email" id="email" placeholder="الإيميل">
+<input type="password" id="password" placeholder="كلمة المرور">
+<button onclick="login()">دخول</button>
+<p id="loginMsg"></p>
+</section>
+
+<section id="adminPanel" class="hidden">
+
+<button onclick="logout()">تسجيل خروج</button>
+
+<div class="stats">
+<div class="card stat">عدد الطلبات<br><span id="ordersCount">0</span></div>
+<div class="card stat">عدد الزيارات<br><span id="visitsCount">0</span></div>
+</div>
+
+<h2>الطلبات</h2>
+<div id="ordersList"></div>
+
+</section>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyCWtUSuvhTA4FJ820bMI6My9vK2t1I3JAc",
+  authDomain: "student-helper-8017c.firebaseapp.com",
+  projectId: "student-helper-8017c",
+  storageBucket: "student-helper-8017c.firebasestorage.app",
+  messagingSenderId: "199569843277",
+  appId: "1:199569843277:web:f3ec645885f787a9cf6804",
+  measurementId: "G-MPLMSL47XC"
+};
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+function login(){
+let email=document.getElementById("email").value;
+let password=document.getElementById("password").value;
+
+auth.signInWithEmailAndPassword(email,password)
+.then(()=>{})
+.catch(err=>{
+document.getElementById("loginMsg").innerText="خطأ في الإيميل أو كلمة المرور";
+});
+}
+
+function logout(){
+auth.signOut();
+}
+
+auth.onAuthStateChanged(user=>{
+if(user){
+document.getElementById("loginBox").classList.add("hidden");
+document.getElementById("adminPanel").classList.remove("hidden");
+loadData();
+}else{
+document.getElementById("loginBox").classList.remove("hidden");
+document.getElementById("adminPanel").classList.add("hidden");
+}
+});
+
+function loadData(){
+
+db.collection("orders").orderBy("createdAt","desc").onSnapshot(snapshot=>{
+document.getElementById("ordersCount").innerText=snapshot.size;
+let html="";
+
+snapshot.forEach(doc=>{
+let o=doc.data();
+
+html+=`
+<div class="card order">
+<h3>رقم الطلب: ${o.orderId || ""}</h3>
+<p><b>الاسم:</b> ${o.name || ""}</p>
+<p><b>الإيميل:</b> ${o.email || ""}</p>
+<p><b>التخصص:</b> ${o.major || ""}</p>
+<p><b>السنة:</b> ${o.year || ""}</p>
+<p><b>الخدمة:</b> ${o.service || ""}</p>
+<p><b>الاستعجال:</b> ${o.urgent || ""}</p>
+<p><b>تاريخ التسليم:</b> ${o.deadline || ""}</p>
+<p><b>رابط الملف:</b> <a href="${o.fileLink || "#"}" target="_blank">${o.fileLink || "لا يوجد"}</a></p>
+<p><b>التفاصيل:</b> ${o.details || ""}</p>
+<p><b>الحالة الحالية:</b> ${o.status || "قيد المراجعة"}</p>
+
+<select onchange="updateStatus('${doc.id}',this.value)">
+<option value="">تغيير الحالة</option>
+<option>قيد المراجعة</option>
+<option>قيد التنفيذ</option>
+<option>بانتظار معلومات من الطالب</option>
+<option>مكتمل</option>
+<option>ملغي</option>
+</select>
+</div>
+`;
+});
+
+document.getElementById("ordersList").innerHTML=html;
+});
+
+db.collection("visits").onSnapshot(snapshot=>{
+document.getElementById("visitsCount").innerText=snapshot.size;
+});
+}
+
+function updateStatus(id,status){
+if(status){
+db.collection("orders").doc(id).update({status:status});
+}
+}
+</script>
+
+</body>
+</html>
